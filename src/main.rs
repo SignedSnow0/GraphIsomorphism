@@ -1,5 +1,6 @@
 //! Small demonstration of the graph isomorphism implementation.
 
+mod bench;
 mod gpu;
 mod graph;
 mod isomorphism;
@@ -10,6 +11,12 @@ use isomorphism::find_isomorphism;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // File mode: `cargo run -- graph_a.txt graph_b.txt`
     let args: Vec<String> = std::env::args().skip(1).collect();
+
+    if args.first().map(String::as_str) == Some("bench") {
+        let dir = args.get(1).map(String::as_str).unwrap_or("generated");
+        let repeats = args.get(2).and_then(|r| r.parse().ok()).unwrap_or(5);
+        return bench::run(dir, repeats);
+    }  
     if args.len() == 2 {
         let graph_a = read_graph_file(&args[0], false)?;
         let graph_b = read_graph_file(&args[1], false)?;
