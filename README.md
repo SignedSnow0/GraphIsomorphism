@@ -105,6 +105,39 @@ main_kernel::launch(
 The main comparison metric is speed, the test will run the algorithm on both CPU and GPU to compare the running times.
 The test can focus on various densities to check the best representations for different graphs.
 
+## Running
+
+```bash
+# compare two graph files (runs CPU and GPU solver)
+cargo run --release -- graph_a.txt graph_b.txt
+
+# built-in demos (no arguments)
+cargo run --release
+```
+
+### Input format
+
+A text file with a header `n m` (vertices, edges), followed by `m` lines `u v` with vertices numbered `0..n-1`. Blank lines and lines starting with `#` are ignored. Invalid input (out-of-range vertex, wrong edge count, bad number, ...) returns a `ParseError` instead of panicking.
+
+## Test graphs
+
+`scripts/make_graphs.py` (needs `pip install networkx`) generates 28 graph pairs (56 graphs) into `generated/`:
+cycles, hypercubes, grids, random 3-regular graphs, G(n,p), the Petersen graph, K12, a random tree, and one cycle vs two cycles (1-WL cannot separate them). Isomorphic pairs are randomly relabelled copies. `generated/pairs.csv` lists the expected answer for every pair.
+
+```bash
+python3 scripts/make_graphs.py generated
+```
+
+## Benchmark
+
+```bash
+cargo run --release -- bench generated 5 > bench.csv
+```
+
+Runs the CPU and GPU solvers 5 times per pair (after one discarded warm-up run) and writes one CSV row per run: `pair,n,arcs,expected,algo,repeat,result,correct,time_ms`. Note that `arcs` counts each undirected edge twice.
+
+Tested and Measured on a MacBook Air M4 (release build): all 28 pairs are answered correctly by both solvers. The GPU solver is 34x to over 4000x slower than the CPU on these sizes, because the search stays on the host and every step reads back from the GPU.
+
 ## Additional features
 
 Planar graphs can be checked for isomorphism in $O(n)$ time, and a graph
