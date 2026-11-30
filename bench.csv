@@ -1,0 +1,281 @@
+pair,n,arcs,expected,algo,repeat,result,correct,time_ms
+cycle20_iso,20,40,isomorphic,cpu,1,isomorphic,true,0.0383
+cycle20_iso,20,40,isomorphic,cpu,2,isomorphic,true,0.0269
+cycle20_iso,20,40,isomorphic,cpu,3,isomorphic,true,0.0254
+cycle20_iso,20,40,isomorphic,cpu,4,isomorphic,true,0.0252
+cycle20_iso,20,40,isomorphic,cpu,5,isomorphic,true,0.0247
+cycle20_iso,20,40,isomorphic,gpu,1,isomorphic,true,67.5547
+cycle20_iso,20,40,isomorphic,gpu,2,isomorphic,true,63.1217
+cycle20_iso,20,40,isomorphic,gpu,3,isomorphic,true,56.6664
+cycle20_iso,20,40,isomorphic,gpu,4,isomorphic,true,57.1305
+cycle20_iso,20,40,isomorphic,gpu,5,isomorphic,true,58.1485
+cycle50_iso,50,100,isomorphic,cpu,1,isomorphic,true,0.2638
+cycle50_iso,50,100,isomorphic,cpu,2,isomorphic,true,0.2020
+cycle50_iso,50,100,isomorphic,cpu,3,isomorphic,true,0.2056
+cycle50_iso,50,100,isomorphic,cpu,4,isomorphic,true,0.1884
+cycle50_iso,50,100,isomorphic,cpu,5,isomorphic,true,0.1888
+cycle50_iso,50,100,isomorphic,gpu,1,isomorphic,true,148.2248
+cycle50_iso,50,100,isomorphic,gpu,2,isomorphic,true,146.3895
+cycle50_iso,50,100,isomorphic,gpu,3,isomorphic,true,146.5703
+cycle50_iso,50,100,isomorphic,gpu,4,isomorphic,true,147.4697
+cycle50_iso,50,100,isomorphic,gpu,5,isomorphic,true,147.1696
+cycle100_iso,100,200,isomorphic,cpu,1,isomorphic,true,1.5702
+cycle100_iso,100,200,isomorphic,cpu,2,isomorphic,true,1.5076
+cycle100_iso,100,200,isomorphic,cpu,3,isomorphic,true,1.5406
+cycle100_iso,100,200,isomorphic,cpu,4,isomorphic,true,1.5496
+cycle100_iso,100,200,isomorphic,cpu,5,isomorphic,true,1.4011
+cycle100_iso,100,200,isomorphic,gpu,1,isomorphic,true,304.3285
+cycle100_iso,100,200,isomorphic,gpu,2,isomorphic,true,300.9991
+cycle100_iso,100,200,isomorphic,gpu,3,isomorphic,true,312.1366
+cycle100_iso,100,200,isomorphic,gpu,4,isomorphic,true,320.4432
+cycle100_iso,100,200,isomorphic,gpu,5,isomorphic,true,313.0609
+cycle200_iso,200,400,isomorphic,cpu,1,isomorphic,true,14.0870
+cycle200_iso,200,400,isomorphic,cpu,2,isomorphic,true,14.3257
+cycle200_iso,200,400,isomorphic,cpu,3,isomorphic,true,14.3152
+cycle200_iso,200,400,isomorphic,cpu,4,isomorphic,true,14.1049
+cycle200_iso,200,400,isomorphic,cpu,5,isomorphic,true,14.1749
+cycle200_iso,200,400,isomorphic,gpu,1,isomorphic,true,638.9738
+cycle200_iso,200,400,isomorphic,gpu,2,isomorphic,true,644.6184
+cycle200_iso,200,400,isomorphic,gpu,3,isomorphic,true,620.3518
+cycle200_iso,200,400,isomorphic,gpu,4,isomorphic,true,613.7082
+cycle200_iso,200,400,isomorphic,gpu,5,isomorphic,true,609.4363
+hypercube4_iso,16,64,isomorphic,cpu,1,isomorphic,true,0.0282
+hypercube4_iso,16,64,isomorphic,cpu,2,isomorphic,true,0.0235
+hypercube4_iso,16,64,isomorphic,cpu,3,isomorphic,true,0.0210
+hypercube4_iso,16,64,isomorphic,cpu,4,isomorphic,true,0.0213
+hypercube4_iso,16,64,isomorphic,cpu,5,isomorphic,true,0.0175
+hypercube4_iso,16,64,isomorphic,gpu,1,isomorphic,true,42.1145
+hypercube4_iso,16,64,isomorphic,gpu,2,isomorphic,true,43.7825
+hypercube4_iso,16,64,isomorphic,gpu,3,isomorphic,true,44.9954
+hypercube4_iso,16,64,isomorphic,gpu,4,isomorphic,true,45.0212
+hypercube4_iso,16,64,isomorphic,gpu,5,isomorphic,true,44.0695
+hypercube5_iso,32,160,isomorphic,cpu,1,isomorphic,true,0.0892
+hypercube5_iso,32,160,isomorphic,cpu,2,isomorphic,true,0.0652
+hypercube5_iso,32,160,isomorphic,cpu,3,isomorphic,true,0.0634
+hypercube5_iso,32,160,isomorphic,cpu,4,isomorphic,true,0.0628
+hypercube5_iso,32,160,isomorphic,cpu,5,isomorphic,true,0.0625
+hypercube5_iso,32,160,isomorphic,gpu,1,isomorphic,true,85.8246
+hypercube5_iso,32,160,isomorphic,gpu,2,isomorphic,true,80.0612
+hypercube5_iso,32,160,isomorphic,gpu,3,isomorphic,true,87.7119
+hypercube5_iso,32,160,isomorphic,gpu,4,isomorphic,true,85.2160
+hypercube5_iso,32,160,isomorphic,gpu,5,isomorphic,true,85.5784
+hypercube6_iso,64,384,isomorphic,cpu,1,isomorphic,true,0.3985
+hypercube6_iso,64,384,isomorphic,cpu,2,isomorphic,true,0.3460
+hypercube6_iso,64,384,isomorphic,cpu,3,isomorphic,true,0.3369
+hypercube6_iso,64,384,isomorphic,cpu,4,isomorphic,true,0.3366
+hypercube6_iso,64,384,isomorphic,cpu,5,isomorphic,true,0.3422
+hypercube6_iso,64,384,isomorphic,gpu,1,isomorphic,true,172.7753
+hypercube6_iso,64,384,isomorphic,gpu,2,isomorphic,true,165.2002
+hypercube6_iso,64,384,isomorphic,gpu,3,isomorphic,true,165.8774
+hypercube6_iso,64,384,isomorphic,gpu,4,isomorphic,true,162.4736
+hypercube6_iso,64,384,isomorphic,gpu,5,isomorphic,true,161.8275
+grid5x5_iso,25,80,isomorphic,cpu,1,isomorphic,true,0.0544
+grid5x5_iso,25,80,isomorphic,cpu,2,isomorphic,true,0.0400
+grid5x5_iso,25,80,isomorphic,cpu,3,isomorphic,true,0.0302
+grid5x5_iso,25,80,isomorphic,cpu,4,isomorphic,true,0.0265
+grid5x5_iso,25,80,isomorphic,cpu,5,isomorphic,true,0.0264
+grid5x5_iso,25,80,isomorphic,gpu,1,isomorphic,true,60.9126
+grid5x5_iso,25,80,isomorphic,gpu,2,isomorphic,true,64.6368
+grid5x5_iso,25,80,isomorphic,gpu,3,isomorphic,true,63.1117
+grid5x5_iso,25,80,isomorphic,gpu,4,isomorphic,true,57.9861
+grid5x5_iso,25,80,isomorphic,gpu,5,isomorphic,true,60.1447
+grid8x8_iso,64,224,isomorphic,cpu,1,isomorphic,true,0.2406
+grid8x8_iso,64,224,isomorphic,cpu,2,isomorphic,true,0.1761
+grid8x8_iso,64,224,isomorphic,cpu,3,isomorphic,true,0.1661
+grid8x8_iso,64,224,isomorphic,cpu,4,isomorphic,true,0.1630
+grid8x8_iso,64,224,isomorphic,cpu,5,isomorphic,true,0.1626
+grid8x8_iso,64,224,isomorphic,gpu,1,isomorphic,true,146.0399
+grid8x8_iso,64,224,isomorphic,gpu,2,isomorphic,true,157.9323
+grid8x8_iso,64,224,isomorphic,gpu,3,isomorphic,true,150.1500
+grid8x8_iso,64,224,isomorphic,gpu,4,isomorphic,true,158.5000
+grid8x8_iso,64,224,isomorphic,gpu,5,isomorphic,true,160.4741
+grid12x12_iso,144,528,isomorphic,cpu,1,isomorphic,true,1.2120
+grid12x12_iso,144,528,isomorphic,cpu,2,isomorphic,true,1.2393
+grid12x12_iso,144,528,isomorphic,cpu,3,isomorphic,true,1.1558
+grid12x12_iso,144,528,isomorphic,cpu,4,isomorphic,true,1.1392
+grid12x12_iso,144,528,isomorphic,cpu,5,isomorphic,true,1.1892
+grid12x12_iso,144,528,isomorphic,gpu,1,isomorphic,true,312.1906
+grid12x12_iso,144,528,isomorphic,gpu,2,isomorphic,true,314.8322
+grid12x12_iso,144,528,isomorphic,gpu,3,isomorphic,true,319.4855
+grid12x12_iso,144,528,isomorphic,gpu,4,isomorphic,true,324.3506
+grid12x12_iso,144,528,isomorphic,gpu,5,isomorphic,true,323.7756
+reg3_20_iso,20,60,isomorphic,cpu,1,isomorphic,true,0.1230
+reg3_20_iso,20,60,isomorphic,cpu,2,isomorphic,true,0.0793
+reg3_20_iso,20,60,isomorphic,cpu,3,isomorphic,true,0.0746
+reg3_20_iso,20,60,isomorphic,cpu,4,isomorphic,true,0.0729
+reg3_20_iso,20,60,isomorphic,cpu,5,isomorphic,true,0.0716
+reg3_20_iso,20,60,isomorphic,gpu,1,isomorphic,true,185.9295
+reg3_20_iso,20,60,isomorphic,gpu,2,isomorphic,true,263.2270
+reg3_20_iso,20,60,isomorphic,gpu,3,isomorphic,true,191.1323
+reg3_20_iso,20,60,isomorphic,gpu,4,isomorphic,true,303.6477
+reg3_20_iso,20,60,isomorphic,gpu,5,isomorphic,true,229.9838
+reg3_20_non,20,60,not isomorphic,cpu,1,not isomorphic,true,0.1305
+reg3_20_non,20,60,not isomorphic,cpu,2,not isomorphic,true,0.1123
+reg3_20_non,20,60,not isomorphic,cpu,3,not isomorphic,true,0.0906
+reg3_20_non,20,60,not isomorphic,cpu,4,not isomorphic,true,0.0877
+reg3_20_non,20,60,not isomorphic,cpu,5,not isomorphic,true,0.0857
+reg3_20_non,20,60,not isomorphic,gpu,1,not isomorphic,true,267.1359
+reg3_20_non,20,60,not isomorphic,gpu,2,not isomorphic,true,291.1797
+reg3_20_non,20,60,not isomorphic,gpu,3,not isomorphic,true,239.5514
+reg3_20_non,20,60,not isomorphic,gpu,4,not isomorphic,true,239.6176
+reg3_20_non,20,60,not isomorphic,gpu,5,not isomorphic,true,240.4501
+gnp20_iso,20,92,isomorphic,cpu,1,isomorphic,true,0.0385
+gnp20_iso,20,92,isomorphic,cpu,2,isomorphic,true,0.0235
+gnp20_iso,20,92,isomorphic,cpu,3,isomorphic,true,0.0215
+gnp20_iso,20,92,isomorphic,cpu,4,isomorphic,true,0.0189
+gnp20_iso,20,92,isomorphic,cpu,5,isomorphic,true,0.0184
+gnp20_iso,20,92,isomorphic,gpu,1,isomorphic,true,45.9381
+gnp20_iso,20,92,isomorphic,gpu,2,isomorphic,true,44.5416
+gnp20_iso,20,92,isomorphic,gpu,3,isomorphic,true,44.7384
+gnp20_iso,20,92,isomorphic,gpu,4,isomorphic,true,45.2723
+gnp20_iso,20,92,isomorphic,gpu,5,isomorphic,true,47.2410
+gnp20_non,20,92,not isomorphic,cpu,1,not isomorphic,true,0.0095
+gnp20_non,20,92,not isomorphic,cpu,2,not isomorphic,true,0.0058
+gnp20_non,20,92,not isomorphic,cpu,3,not isomorphic,true,0.0047
+gnp20_non,20,92,not isomorphic,cpu,4,not isomorphic,true,0.0045
+gnp20_non,20,92,not isomorphic,cpu,5,not isomorphic,true,0.0052
+gnp20_non,20,92,not isomorphic,gpu,1,not isomorphic,true,0.7891
+gnp20_non,20,92,not isomorphic,gpu,2,not isomorphic,true,0.7990
+gnp20_non,20,92,not isomorphic,gpu,3,not isomorphic,true,0.8008
+gnp20_non,20,92,not isomorphic,gpu,4,not isomorphic,true,0.7795
+gnp20_non,20,92,not isomorphic,gpu,5,not isomorphic,true,0.7630
+reg3_40_iso,40,120,isomorphic,cpu,1,isomorphic,true,0.6593
+reg3_40_iso,40,120,isomorphic,cpu,2,isomorphic,true,0.7209
+reg3_40_iso,40,120,isomorphic,cpu,3,isomorphic,true,0.6773
+reg3_40_iso,40,120,isomorphic,cpu,4,isomorphic,true,0.6641
+reg3_40_iso,40,120,isomorphic,cpu,5,isomorphic,true,0.6576
+reg3_40_iso,40,120,isomorphic,gpu,1,isomorphic,true,1460.7531
+reg3_40_iso,40,120,isomorphic,gpu,2,isomorphic,true,1543.2445
+reg3_40_iso,40,120,isomorphic,gpu,3,isomorphic,true,1367.6756
+reg3_40_iso,40,120,isomorphic,gpu,4,isomorphic,true,1377.8242
+reg3_40_iso,40,120,isomorphic,gpu,5,isomorphic,true,1378.3132
+reg3_40_non,40,120,not isomorphic,cpu,1,not isomorphic,true,6.2162
+reg3_40_non,40,120,not isomorphic,cpu,2,not isomorphic,true,6.3571
+reg3_40_non,40,120,not isomorphic,cpu,3,not isomorphic,true,6.4591
+reg3_40_non,40,120,not isomorphic,cpu,4,not isomorphic,true,6.2837
+reg3_40_non,40,120,not isomorphic,cpu,5,not isomorphic,true,6.2260
+reg3_40_non,40,120,not isomorphic,gpu,1,not isomorphic,true,6623.9122
+reg3_40_non,40,120,not isomorphic,gpu,2,not isomorphic,true,6267.8315
+reg3_40_non,40,120,not isomorphic,gpu,3,not isomorphic,true,6168.9571
+reg3_40_non,40,120,not isomorphic,gpu,4,not isomorphic,true,6130.3235
+reg3_40_non,40,120,not isomorphic,gpu,5,not isomorphic,true,7020.1385
+gnp40_iso,40,352,isomorphic,cpu,1,isomorphic,true,0.1380
+gnp40_iso,40,352,isomorphic,cpu,2,isomorphic,true,0.1124
+gnp40_iso,40,352,isomorphic,cpu,3,isomorphic,true,0.1090
+gnp40_iso,40,352,isomorphic,cpu,4,isomorphic,true,0.0930
+gnp40_iso,40,352,isomorphic,cpu,5,isomorphic,true,0.0935
+gnp40_iso,40,352,isomorphic,gpu,1,isomorphic,true,91.9881
+gnp40_iso,40,352,isomorphic,gpu,2,isomorphic,true,86.0323
+gnp40_iso,40,352,isomorphic,gpu,3,isomorphic,true,89.8443
+gnp40_iso,40,352,isomorphic,gpu,4,isomorphic,true,90.5868
+gnp40_iso,40,352,isomorphic,gpu,5,isomorphic,true,89.4588
+gnp40_non,40,352,not isomorphic,cpu,1,not isomorphic,true,0.0206
+gnp40_non,40,352,not isomorphic,cpu,2,not isomorphic,true,0.0147
+gnp40_non,40,352,not isomorphic,cpu,3,not isomorphic,true,0.0135
+gnp40_non,40,352,not isomorphic,cpu,4,not isomorphic,true,0.0105
+gnp40_non,40,352,not isomorphic,cpu,5,not isomorphic,true,0.0132
+gnp40_non,40,352,not isomorphic,gpu,1,not isomorphic,true,0.8183
+gnp40_non,40,352,not isomorphic,gpu,2,not isomorphic,true,0.8174
+gnp40_non,40,352,not isomorphic,gpu,3,not isomorphic,true,0.8045
+gnp40_non,40,352,not isomorphic,gpu,4,not isomorphic,true,0.8019
+gnp40_non,40,352,not isomorphic,gpu,5,not isomorphic,true,0.8968
+reg3_60_iso,60,180,isomorphic,cpu,1,isomorphic,true,1.8115
+reg3_60_iso,60,180,isomorphic,cpu,2,isomorphic,true,1.7649
+reg3_60_iso,60,180,isomorphic,cpu,3,isomorphic,true,1.6734
+reg3_60_iso,60,180,isomorphic,cpu,4,isomorphic,true,1.6688
+reg3_60_iso,60,180,isomorphic,cpu,5,isomorphic,true,1.6711
+reg3_60_iso,60,180,isomorphic,gpu,1,isomorphic,true,844.4552
+reg3_60_iso,60,180,isomorphic,gpu,2,isomorphic,true,807.1707
+reg3_60_iso,60,180,isomorphic,gpu,3,isomorphic,true,806.8216
+reg3_60_iso,60,180,isomorphic,gpu,4,isomorphic,true,1093.5637
+reg3_60_iso,60,180,isomorphic,gpu,5,isomorphic,true,862.2880
+reg3_60_non,60,180,not isomorphic,cpu,1,not isomorphic,true,6.1113
+reg3_60_non,60,180,not isomorphic,cpu,2,not isomorphic,true,6.2835
+reg3_60_non,60,180,not isomorphic,cpu,3,not isomorphic,true,6.0197
+reg3_60_non,60,180,not isomorphic,cpu,4,not isomorphic,true,6.0213
+reg3_60_non,60,180,not isomorphic,cpu,5,not isomorphic,true,6.0594
+reg3_60_non,60,180,not isomorphic,gpu,1,not isomorphic,true,1240.0985
+reg3_60_non,60,180,not isomorphic,gpu,2,not isomorphic,true,1193.8557
+reg3_60_non,60,180,not isomorphic,gpu,3,not isomorphic,true,1194.2840
+reg3_60_non,60,180,not isomorphic,gpu,4,not isomorphic,true,1205.3174
+reg3_60_non,60,180,not isomorphic,gpu,5,not isomorphic,true,1196.3712
+gnp60_iso,60,682,isomorphic,cpu,1,isomorphic,true,0.3305
+gnp60_iso,60,682,isomorphic,cpu,2,isomorphic,true,0.2697
+gnp60_iso,60,682,isomorphic,cpu,3,isomorphic,true,0.2916
+gnp60_iso,60,682,isomorphic,cpu,4,isomorphic,true,0.2915
+gnp60_iso,60,682,isomorphic,cpu,5,isomorphic,true,0.2869
+gnp60_iso,60,682,isomorphic,gpu,1,isomorphic,true,139.8736
+gnp60_iso,60,682,isomorphic,gpu,2,isomorphic,true,135.9815
+gnp60_iso,60,682,isomorphic,gpu,3,isomorphic,true,132.1600
+gnp60_iso,60,682,isomorphic,gpu,4,isomorphic,true,133.5803
+gnp60_iso,60,682,isomorphic,gpu,5,isomorphic,true,132.1156
+gnp60_non,60,682,not isomorphic,cpu,1,not isomorphic,true,0.0265
+gnp60_non,60,682,not isomorphic,cpu,2,not isomorphic,true,0.0174
+gnp60_non,60,682,not isomorphic,cpu,3,not isomorphic,true,0.0187
+gnp60_non,60,682,not isomorphic,cpu,4,not isomorphic,true,0.0230
+gnp60_non,60,682,not isomorphic,cpu,5,not isomorphic,true,0.0224
+gnp60_non,60,682,not isomorphic,gpu,1,not isomorphic,true,0.7685
+gnp60_non,60,682,not isomorphic,gpu,2,not isomorphic,true,0.7630
+gnp60_non,60,682,not isomorphic,gpu,3,not isomorphic,true,0.7619
+gnp60_non,60,682,not isomorphic,gpu,4,not isomorphic,true,0.7725
+gnp60_non,60,682,not isomorphic,gpu,5,not isomorphic,true,0.7625
+petersen_iso,10,30,isomorphic,cpu,1,isomorphic,true,0.0158
+petersen_iso,10,30,isomorphic,cpu,2,isomorphic,true,0.0111
+petersen_iso,10,30,isomorphic,cpu,3,isomorphic,true,0.0104
+petersen_iso,10,30,isomorphic,cpu,4,isomorphic,true,0.0101
+petersen_iso,10,30,isomorphic,cpu,5,isomorphic,true,0.0100
+petersen_iso,10,30,isomorphic,gpu,1,isomorphic,true,25.2045
+petersen_iso,10,30,isomorphic,gpu,2,isomorphic,true,24.0846
+petersen_iso,10,30,isomorphic,gpu,3,isomorphic,true,24.9971
+petersen_iso,10,30,isomorphic,gpu,4,isomorphic,true,24.8557
+petersen_iso,10,30,isomorphic,gpu,5,isomorphic,true,25.1168
+complete12_iso,12,132,isomorphic,cpu,1,isomorphic,true,0.0340
+complete12_iso,12,132,isomorphic,cpu,2,isomorphic,true,0.0235
+complete12_iso,12,132,isomorphic,cpu,3,isomorphic,true,0.0229
+complete12_iso,12,132,isomorphic,cpu,4,isomorphic,true,0.0202
+complete12_iso,12,132,isomorphic,cpu,5,isomorphic,true,0.0200
+complete12_iso,12,132,isomorphic,gpu,1,isomorphic,true,27.6610
+complete12_iso,12,132,isomorphic,gpu,2,isomorphic,true,28.4492
+complete12_iso,12,132,isomorphic,gpu,3,isomorphic,true,27.4525
+complete12_iso,12,132,isomorphic,gpu,4,isomorphic,true,27.7117
+complete12_iso,12,132,isomorphic,gpu,5,isomorphic,true,27.6850
+tree60_iso,60,118,isomorphic,cpu,1,isomorphic,true,0.1579
+tree60_iso,60,118,isomorphic,cpu,2,isomorphic,true,0.1213
+tree60_iso,60,118,isomorphic,cpu,3,isomorphic,true,0.1214
+tree60_iso,60,118,isomorphic,cpu,4,isomorphic,true,0.1268
+tree60_iso,60,118,isomorphic,cpu,5,isomorphic,true,0.1279
+tree60_iso,60,118,isomorphic,gpu,1,isomorphic,true,129.1879
+tree60_iso,60,118,isomorphic,gpu,2,isomorphic,true,124.4415
+tree60_iso,60,118,isomorphic,gpu,3,isomorphic,true,124.4165
+tree60_iso,60,118,isomorphic,gpu,4,isomorphic,true,126.3088
+tree60_iso,60,118,isomorphic,gpu,5,isomorphic,true,124.3566
+twocycles12_non,12,24,not isomorphic,cpu,1,not isomorphic,true,0.0195
+twocycles12_non,12,24,not isomorphic,cpu,2,not isomorphic,true,0.0147
+twocycles12_non,12,24,not isomorphic,cpu,3,not isomorphic,true,0.0135
+twocycles12_non,12,24,not isomorphic,cpu,4,not isomorphic,true,0.0130
+twocycles12_non,12,24,not isomorphic,cpu,5,not isomorphic,true,0.0132
+twocycles12_non,12,24,not isomorphic,gpu,1,not isomorphic,true,59.7265
+twocycles12_non,12,24,not isomorphic,gpu,2,not isomorphic,true,60.3241
+twocycles12_non,12,24,not isomorphic,gpu,3,not isomorphic,true,60.0137
+twocycles12_non,12,24,not isomorphic,gpu,4,not isomorphic,true,59.7060
+twocycles12_non,12,24,not isomorphic,gpu,5,not isomorphic,true,58.6940
+twocycles30_non,30,60,not isomorphic,cpu,1,not isomorphic,true,0.1355
+twocycles30_non,30,60,not isomorphic,cpu,2,not isomorphic,true,0.0984
+twocycles30_non,30,60,not isomorphic,cpu,3,not isomorphic,true,0.1107
+twocycles30_non,30,60,not isomorphic,cpu,4,not isomorphic,true,0.0956
+twocycles30_non,30,60,not isomorphic,cpu,5,not isomorphic,true,0.1035
+twocycles30_non,30,60,not isomorphic,gpu,1,not isomorphic,true,305.7912
+twocycles30_non,30,60,not isomorphic,gpu,2,not isomorphic,true,309.9842
+twocycles30_non,30,60,not isomorphic,gpu,3,not isomorphic,true,292.9672
+twocycles30_non,30,60,not isomorphic,gpu,4,not isomorphic,true,304.6770
+twocycles30_non,30,60,not isomorphic,gpu,5,not isomorphic,true,313.0834
+twocycles60_non,60,120,not isomorphic,cpu,1,not isomorphic,true,0.7885
+twocycles60_non,60,120,not isomorphic,cpu,2,not isomorphic,true,0.7644
+twocycles60_non,60,120,not isomorphic,cpu,3,not isomorphic,true,0.7514
+twocycles60_non,60,120,not isomorphic,cpu,4,not isomorphic,true,0.7657
+twocycles60_non,60,120,not isomorphic,cpu,5,not isomorphic,true,0.7678
+twocycles60_non,60,120,not isomorphic,gpu,1,not isomorphic,true,1187.6302
+twocycles60_non,60,120,not isomorphic,gpu,2,not isomorphic,true,1186.3313
+twocycles60_non,60,120,not isomorphic,gpu,3,not isomorphic,true,1343.0721
+twocycles60_non,60,120,not isomorphic,gpu,4,not isomorphic,true,1138.9253
+twocycles60_non,60,120,not isomorphic,gpu,5,not isomorphic,true,1194.6789

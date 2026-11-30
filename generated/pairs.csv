@@ -1,0 +1,29 @@
+pair,expected
+cycle20_iso,isomorphic
+cycle50_iso,isomorphic
+cycle100_iso,isomorphic
+cycle200_iso,isomorphic
+hypercube4_iso,isomorphic
+hypercube5_iso,isomorphic
+hypercube6_iso,isomorphic
+grid5x5_iso,isomorphic
+grid8x8_iso,isomorphic
+grid12x12_iso,isomorphic
+reg3_20_iso,isomorphic
+reg3_20_non,not isomorphic
+gnp20_iso,isomorphic
+gnp20_non,not isomorphic
+reg3_40_iso,isomorphic
+reg3_40_non,not isomorphic
+gnp40_iso,isomorphic
+gnp40_non,not isomorphic
+reg3_60_iso,isomorphic
+reg3_60_non,not isomorphic
+gnp60_iso,isomorphic
+gnp60_non,not isomorphic
+petersen_iso,isomorphic
+complete12_iso,isomorphic
+tree60_iso,isomorphic
+twocycles12_non,not isomorphic
+twocycles30_non,not isomorphic
+twocycles60_non,not isomorphic
