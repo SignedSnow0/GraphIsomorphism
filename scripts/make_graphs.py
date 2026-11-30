@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Author: Hasan  Login: xhasanm00
+# Project: GAL - Parallelization / Graph Isomorphism (FIT VUT)
 """Generate isomorphic / non-isomorphic graph pairs in the 'n m' + edge-list format.
 Usage: python3 make_graphs.py [output_dir]      (needs: pip install networkx)
 """

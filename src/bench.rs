@@ -1,3 +1,6 @@
+// Author: Hasan  Login: xhasanm00
+// Project: GAL - Parallelization / Graph Isomorphism (FIT VUT)
+
 //! Benchmark mode: `cargo run --release -- bench <dir> [repeats] > bench.csv`
 //!
 //! Reads `<dir>/pairs.csv` (columns `pair,expected`) and the graph files
