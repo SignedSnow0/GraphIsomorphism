@@ -3,12 +3,18 @@ cycle20_iso,isomorphic
 cycle50_iso,isomorphic
 cycle100_iso,isomorphic
 cycle200_iso,isomorphic
+cycle500_iso,isomorphic
+cycle1000_iso,isomorphic
 hypercube4_iso,isomorphic
 hypercube5_iso,isomorphic
 hypercube6_iso,isomorphic
+hypercube7_iso,isomorphic
+hypercube8_iso,isomorphic
 grid5x5_iso,isomorphic
 grid8x8_iso,isomorphic
 grid12x12_iso,isomorphic
+grid16x16_iso,isomorphic
+grid20x20_iso,isomorphic
 reg3_20_iso,isomorphic
 reg3_20_non,not isomorphic
 gnp20_iso,isomorphic
@@ -21,9 +27,15 @@ reg3_60_iso,isomorphic
 reg3_60_non,not isomorphic
 gnp60_iso,isomorphic
 gnp60_non,not isomorphic
+reg3_100_iso,isomorphic
+gnp100_iso,isomorphic
+reg3_200_iso,isomorphic
+gnp200_iso,isomorphic
 petersen_iso,isomorphic
 complete12_iso,isomorphic
 tree60_iso,isomorphic
+tree200_iso,isomorphic
 twocycles12_non,not isomorphic
 twocycles30_non,not isomorphic
 twocycles60_non,not isomorphic
+twocycles120_non,not isomorphic

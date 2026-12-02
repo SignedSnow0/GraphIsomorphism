@@ -39,7 +39,6 @@ use crate::{
     graph::{BitMatrix, Graph, Vertex, Word, WordsPerRow},
     isomorphism::Mapping,
 };
-use std::cmp::Reverse;
 
 const BITS_PER_WORD: usize = Word::BITS as usize;
 
@@ -290,29 +289,35 @@ impl<'a> Solver<'a> {
             .sum()
     }
 
-    /// Chooses a fixed vertex order: fewest candidates first, then highest
-    /// total degree. Ties retain vertex-number order because `sort_by_key` is
-    /// stable.
-    fn compute_order(&self) -> Vec<Vertex> {
-        let mut order: Vec<Vertex> = (0..self.n as Vertex).collect();
+    /// Chooses the unassigned row with the fewest candidates (fail-first).
+    fn choose_row(&self) -> Option<usize> {
+        let mut best: Option<(usize, usize)> = None;
 
-        order.sort_by_key(|&vertex| {
-            let row = vertex as usize;
-            let candidate_count = self.candidate_count(row);
-            let degree = self.graph_a.out_degree(vertex) + self.graph_a_t.out_degree(vertex);
-            (candidate_count, Reverse(degree))
-        });
+        for row in 0..self.n {
+            if self.mapping[row].is_some() {
+                continue;
+            }
 
-        order
+            let count = self.candidate_count(row);
+            match best {
+                Some((_, best_count)) if count >= best_count => {}
+                _ => best = Some((row, count)),
+            }
+        }
+
+        best.map(|(row, _)| row)
     }
 
-    /// Depth-first Ullman search with a fixed row order.
-    fn search(&mut self, order: &[Vertex], depth: usize) -> bool {
-        if depth == self.n {
+    /// Depth-first Ullman search with dynamic row selection.
+    fn search(&mut self, assigned: usize) -> bool {
+        if assigned == self.n {
             return self.verify_mapping();
         }
 
-        let row = order[depth] as usize;
+        let Some(row) = self.choose_row() else {
+            return false;
+        };
+
         let checkpoint = self.trail.len();
         let candidates = self.row_candidates(row);
 
@@ -320,7 +325,7 @@ impl<'a> Solver<'a> {
             let col = candidate as usize;
             self.assign(row, col);
 
-            if self.refine() && self.search(order, depth + 1) {
+            if self.refine() && self.search(assigned + 1) {
                 return true;
             }
 
@@ -382,7 +387,7 @@ impl<'a> Solver<'a> {
 ///
 /// On success, returns a vector `mapping` of length `graph_a.num_vertices`
 /// such that `mapping[u]` is the vertex of `graph_b` matched with `u`.
-pub(super) fn find_isomorphism(
+pub fn find_isomorphism(
     graph_a: &Graph,
     graph_b: &Graph,
     graph_a_t: &Graph,
@@ -408,12 +413,9 @@ pub(super) fn find_isomorphism(
         return None;
     }
 
-    // The order is computed once and reused by every branch. This fixed order
-    // is what makes the search straightforward to split across threads or GPU
-    // work items.
-    let order = solver.compute_order();
-
-    if solver.search(&order, 0) {
+    // Rows are chosen dynamically by fewest remaining candidates, which tends
+    // to fail earlier and reduce the size of the search tree.
+    if solver.search(0) {
         Some(Mapping(
             solver
                 .mapping

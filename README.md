@@ -136,7 +136,7 @@ cargo run --release -- bench generated 5 > bench.csv
 
 Runs the CPU and GPU solvers 5 times per pair (after one discarded warm-up run) and writes one CSV row per run: `pair,n,arcs,expected,algo,repeat,result,correct,time_ms`. Note that `arcs` counts each undirected edge twice.
 
-Tested and Measured on a MacBook Air M4 (release build): all 28 pairs are answered correctly by both solvers. The GPU solver is 34x to over 4000x slower than the CPU on these sizes, because the search stays on the host and every step reads back from the GPU.
+Tested and Measured on a MacBook Air M4 (release build): all 28 pairs are answered correctly by both solvers. The GPU solver now keeps 1-WL and candidate-matrix construction on the GPU, runs the fixpoint in a single kernel for small graphs, and performs Ullman search on the CPU with in-memory data; it is within roughly 1.1x-85x of the CPU depending on graph size (fixed GPU launch overhead still dominates the smallest cases).
 
 ## Additional features
 

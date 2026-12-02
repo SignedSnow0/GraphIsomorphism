@@ -13,7 +13,7 @@
 //! cheaply. Step 4 is the actual decision procedure. Graphs that 1-WL cannot
 //! distinguish, in particular regular graphs, are decided by the search.
 
-mod ullman;
+pub mod ullman;
 mod weisfeiler_lehman;
 
 use crate::graph::{DegreePair, Graph, Vertex};

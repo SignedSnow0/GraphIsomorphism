@@ -35,6 +35,20 @@ pub fn run(dir: &str, repeats: usize) -> Result<(), Box<dyn std::error::Error>> 
         pairs.push((name.to_string(), expected.trim().to_string(), a, b));
     }
 
+    // Collected timings per pair, used to write a speedup summary file.
+    let mut timings: Vec<(String, usize, usize, Vec<f64>, Vec<f64>)> = pairs
+        .iter()
+        .map(|(name, _, a, _)| {
+            (
+                name.clone(),
+                a.num_vertices as usize,
+                a.num_edges() as usize,
+                Vec::new(),
+                Vec::new(),
+            )
+        })
+        .collect();
+
     let solvers: [(&str, Solver); 2] = [("cpu", cpu_solver), ("gpu", gpu_solver)];
 
     // Warm-up: the first GPU call also pays for device and kernel setup, so
@@ -46,7 +60,7 @@ pub fn run(dir: &str, repeats: usize) -> Result<(), Box<dyn std::error::Error>> 
     }
 
     println!("pair,n,arcs,expected,algo,repeat,result,correct,time_ms");
-    for (name, expected, a, b) in &pairs {
+    for (index, (name, expected, a, b)) in pairs.iter().enumerate() {
         eprintln!("benchmarking {name} ({repeats} runs per solver)");
         for (algo, solve) in &solvers {
             for repeat in 1..=repeats {
@@ -54,15 +68,59 @@ pub fn run(dir: &str, repeats: usize) -> Result<(), Box<dyn std::error::Error>> 
                 let isomorphic = solve(a, b);
                 let time_ms = start.elapsed().as_secs_f64() * 1000.0;
 
-                let result = if isomorphic { "isomorphic" } else { "not isomorphic" };
+                let result = if isomorphic {
+                    "isomorphic"
+                } else {
+                    "not isomorphic"
+                };
                 println!(
                     "{name},{},{},{expected},{algo},{repeat},{result},{},{time_ms:.4}",
                     a.num_vertices,
                     a.num_edges(),
                     result == expected,
                 );
+
+                if *algo == "cpu" {
+                    timings[index].3.push(time_ms);
+                } else {
+                    timings[index].4.push(time_ms);
+                }
             }
         }
     }
+
+    // Write a per-pair speedup summary (CPU time / GPU time).
+    let mut summary = String::from("pair,n,arcs,cpu_ms,gpu_ms,speedup\n");
+    for (name, n, arcs, cpu_times, gpu_times) in &timings {
+        let cpu_median = median(cpu_times);
+        let gpu_median = median(gpu_times);
+        let speedup = if gpu_median > 0.0 {
+            cpu_median / gpu_median
+        } else {
+            0.0
+        };
+        summary.push_str(&format!(
+            "{name},{n},{arcs},{cpu_median:.4},{gpu_median:.4},{speedup:.4}\n"
+        ));
+    }
+
+    let speedup_path = format!("speedup.csv");
+    std::fs::write(&speedup_path, summary)?;
+    eprintln!("wrote speedup summary to {speedup_path}");
+
     Ok(())
+}
+
+fn median(values: &[f64]) -> f64 {
+    if values.is_empty() {
+        return 0.0;
+    }
+    let mut sorted = values.to_vec();
+    sorted.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let mid = sorted.len() / 2;
+    if sorted.len() % 2 == 1 {
+        sorted[mid]
+    } else {
+        (sorted[mid - 1] + sorted[mid]) / 2.0
+    }
 }

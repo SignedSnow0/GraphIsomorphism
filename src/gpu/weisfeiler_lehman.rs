@@ -291,3 +291,104 @@ fn hash_vertex(
 
     hash_palette(colors[vertex], in_sum, in_xor, out_sum, out_xor)
 }
+
+/// Runs 1-WL refinement to fixpoint in a single kernel launch.
+///
+/// This is intended for graphs small enough to fit in one cube (<= 256 vertices).
+/// It performs initialization and up to `max_rounds` refinement rounds on the
+/// device, using `sync_cube` between passes, and stops early when no color
+/// changes.
+#[cube(launch)]
+pub fn refine_fixpoint_kernel(
+    a_out_offsets: &[u32],
+    a_out_cols: &[u32],
+    a_in_offsets: &[u32],
+    a_in_cols: &[u32],
+    b_out_offsets: &[u32],
+    b_out_cols: &[u32],
+    b_in_offsets: &[u32],
+    b_in_cols: &[u32],
+    current_a: &mut [u32],
+    current_b: &mut [u32],
+    next_a: &mut [u32],
+    next_b: &mut [u32],
+    changed: &mut [Atomic<u32>],
+    n: usize,
+    max_rounds: usize,
+) {
+    let tid = ABSOLUTE_POS;
+
+    // Initial colors (strided over all vertices).
+    let mut v = tid;
+    while v < n {
+        let in_a = a_in_offsets[v + 1] - a_in_offsets[v];
+        let out_a = a_out_offsets[v + 1] - a_out_offsets[v];
+        let in_b = b_in_offsets[v + 1] - b_in_offsets[v];
+        let out_b = b_out_offsets[v + 1] - b_out_offsets[v];
+
+        let h_in_a = mix32(in_a);
+        let h_out_a = mix32(out_a);
+        let h_in_b = mix32(in_b);
+        let h_out_b = mix32(out_b);
+
+        current_a[v] = hash_palette(0u32, h_in_a, h_in_a, h_out_a, h_out_a);
+        current_b[v] = hash_palette(0u32, h_in_b, h_in_b, h_out_b, h_out_b);
+
+        v += 256;
+    }
+
+    sync_cube();
+
+    for _round in 0..max_rounds {
+        if tid == 0 {
+            changed[0].store(0u32);
+        }
+        sync_cube();
+
+        // Compute next colors (strided).
+        v = tid;
+        while v < n {
+            let na = hash_vertex(
+                &*current_a,
+                a_out_offsets,
+                a_out_cols,
+                a_in_offsets,
+                a_in_cols,
+                v,
+            );
+            let nb = hash_vertex(
+                &*current_b,
+                b_out_offsets,
+                b_out_cols,
+                b_in_offsets,
+                b_in_cols,
+                v,
+            );
+
+            next_a[v] = na;
+            next_b[v] = nb;
+
+            if na != current_a[v] || nb != current_b[v] {
+                changed[0].fetch_add(1u32);
+            }
+
+            v += 256;
+        }
+        sync_cube();
+
+        // Publish next colors (strided).
+        v = tid;
+        while v < n {
+            current_a[v] = next_a[v];
+            current_b[v] = next_b[v];
+            v += 256;
+        }
+        sync_cube();
+
+        let c = changed[0].load();
+        if c == 0u32 {
+            break;
+        }
+        sync_cube();
+    }
+}
