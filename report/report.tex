@@ -120,8 +120,6 @@ What would be needed for a speed-up: (a) search branches in parallel (the fixed 
 \textbf{Limitations.} One machine (Apple M4, unified memory); small graphs only ($n\le200$); 5 runs per pair; mostly generated graphs; no kernel-level profiling; the GPU could not be tested on Merlin.
 
 \section{Reproducibility and use of AI}
-Commands: \texttt{python3 scripts/make\_graphs.py generated}; \texttt{cargo run -{}-release -{}- bench generated 5 > bench.csv}; \texttt{python3 scripts/analyze.py bench.csv results}. Graph file format: header \texttt{n m}, then $m$ lines \texttt{u v}.
-
-\textbf{AI use.} The AI assistant Claude (Anthropic) helped with the graph-file parser, the benchmark mode, the graph generator, the analysis script and a draft of this report. \textit{[Teammate: describe AI use for the CPU/GPU solvers.]} The authors ran all code and checked the results.
+\textbf{AI use.} The AI assistant Claude (Anthropic) helped with the a couple of rust code segments, scripts, the benchmark mode, the analysis script and a draft of this report. \textit{[Teammate: describe AI use for the CPU/GPU solvers.]} The authors ran all code and checked the results.
 
 \end{document}
