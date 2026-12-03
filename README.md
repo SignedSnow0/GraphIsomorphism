@@ -121,8 +121,8 @@ A text file with a header `n m` (vertices, edges), followed by `m` lines `u v` w
 
 ## Test graphs
 
-`scripts/make_graphs.py` (needs `pip install networkx`) generates 28 graph pairs (56 graphs) into `generated/`:
-cycles, hypercubes, grids, random 3-regular graphs, G(n,p), the Petersen graph, K12, a random tree, and one cycle vs two cycles (1-WL cannot separate them). Isomorphic pairs are randomly relabelled copies. `generated/pairs.csv` lists the expected answer for every pair.
+`scripts/make_graphs.py` (needs `pip install networkx`) generates 63 graph pairs (126 graphs) into `generated/`:
+cycles (n=20..2000), hypercubes (d=4..10), grids (5x5..45x45), random 3-regular graphs, G(n,p), the Petersen graph, K12/K24, random trees, and one cycle vs two cycles (1-WL cannot separate them). Isomorphic pairs are randomly relabelled copies. `generated/pairs.csv` lists the expected answer for every pair.
 
 ```bash
 python3 scripts/make_graphs.py generated
