@@ -10,7 +10,7 @@
 \renewcommand{\arraystretch}{1.05}
 
 \title{\vspace{-1.2cm}Parallelization of Graph Isomorphism:\\ Weisfeiler--Leman Refinement and Ullman's Search on CPU and GPU}
-\author{Md Mehedi Hasan (xhasanm00) \and \textit{[Claudio Marchini] ([xmarchc00])}\\[2pt]
+\author{Md Mehedi Hasan (xhasanm00) \and Claudio Marchini (xmarchc00)\\[2pt]
 {\small GAL -- Graph Algorithms, FIT VUT Brno \quad Lecturer: Zbyn\v{e}k K\v{r}ivka}}
 \date{\vspace{-0.6cm}}
 
@@ -65,59 +65,71 @@ CubeCL has no dynamic parallelism, so the \emph{depth-first search itself stays 
 Parallelism is therefore \emph{inside} a step (rows/words of $M$), not \emph{across} branches. Branch-level parallelism is possible in principle because the order is fixed, but is not implemented.
 
 \section{Experiment design}
-\textbf{Graphs.} We generate 28 pairs (56 graphs) with \texttt{scripts/make\_graphs.py}: cycles ($n=20,50,100,200$), hypercubes ($n=16,32,64$), grids ($5{\times}5$, $8{\times}8$, $12{\times}12$), random 3-regular graphs and $G(n,0.2)$ ($n=20,40,60$), the Petersen graph, $K_{12}$, a random tree, and a cycle against two half-size cycles ($n=12,30,60$). Isomorphic pairs are random relabellings of one graph. Non-isomorphic pairs for the random families come from degree-preserving edge swaps (checked non-isomorphic with an independent VF2 implementation), so cheap degree filters cannot reject them; regular graphs and the cycle pairs defeat 1-WL. Expected answers are stored in \texttt{pairs.csv}.
+\textbf{Graphs.} We generate 63 pairs (126 graphs) with \texttt{scripts/make\_graphs.py}: cycles ($n=20\ldots2000$), hypercubes ($d=4\ldots10$, i.e.\ 16--1024 vertices), grids ($5{\times}5\ldots45{\times}45$), random 3-regular graphs ($n=20\ldots800$), $G(n,p)$ ($n=20\ldots1000$, including a sparse $p=0.05$ family), the Petersen graph, $K_{12}$ and $K_{24}$, random trees ($n=60\ldots2000$), and a cycle against two half-size cycles ($n=12\ldots1000$). Isomorphic pairs are random relabellings of one graph. Non-isomorphic pairs for the random families come from degree-preserving edge swaps, checked with an exact isomorphism test on small graphs and a changed triangle count on large ones, so cheap degree filters cannot reject them; regular graphs and the cycle pairs defeat 1-WL. Expected answers are stored in \texttt{pairs.csv}.
 
-\textbf{Measurement.} \texttt{cargo run -{}-release -{}- bench generated 5} times both solvers on every pair: one discarded warm-up call (GPU device and kernel set-up), then 5 timed runs per solver (280 rows); we report the median. The timer wraps only the solver call (it includes GPU buffer upload, kernel launches and read-backs, not file parsing). Every run is compared with the expected answer ($0$ of $280$ wrong). \texttt{scripts/analyze.py} produces the tables and figures.
+\textbf{Measurement.} \texttt{cargo run -{}-release -{}- bench generated 5} times both solvers on every pair: one discarded warm-up call (GPU device and kernel set-up), then 5 timed runs per solver (630 rows); we report the median. The timer wraps only the solver call (it includes GPU buffer upload, kernel launches and read-backs, not file parsing). Every run is compared with the expected answer ($0$ of $630$ wrong). \texttt{scripts/analyze.py} produces the tables and figures.
 
-\textbf{Machine.} MacBook Air with Apple M4 (arm64), macOS, Rust release build, GPU through wgpu/Metal. \textit{[add RAM and macOS version]}. Merlin has no GPU, so all GPU numbers come from this laptop.
+\textbf{Machine.} AMD Ryzen AI 9 HX 370 with integrated Radeon 890M graphics, Windows, Rust release build, GPU through wgpu. Merlin has no GPU, so all GPU numbers come from this machine.
 
 \section{Results}
-All 28 pairs are decided correctly by both solvers. On every pair the GPU solver is \emph{slower}: the GPU/CPU time ratio ranges from 34$\times$ to 4\,424$\times$ (geometric mean 744$\times$); medians range from 0.005--14.2~ms (CPU) to 0.76--6\,268~ms (GPU). Table~\ref{tab:res} shows ten representative pairs, the rest is in \texttt{results/summary.md}.
+All 63 pairs are decided correctly by both solvers. The GPU/CPU time ratio ranges from 0.90$\times$ (the GPU is slightly faster on a few large grids and trees) to 227$\times$ (a 1-WL rejection at $n=1000$), with geometric mean 3.2$\times$. Medians range from 0.010--41\,819.7~ms (CPU) to 0.48--41\,862.2~ms (GPU). Table~\ref{tab:res} shows ten representative pairs, the rest is in \texttt{results/summary.md}.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \begin{tabular}{llrrrr}
 \toprule
 pair & expected & $n$ & CPU [ms] & GPU [ms] & GPU/CPU\\
 \midrule
-petersen & isomorphic & 10 & 0.010 & 25.0 & 2404$\times$\\
-cycle & isomorphic & 20 & 0.025 & 58.1 & 2289$\times$\\
-cycle & isomorphic & 200 & 14.175 & 620.4 & 44$\times$\\
-hypercube & isomorphic & 64 & 0.342 & 165.2 & 483$\times$\\
-grid & isomorphic & 144 & 1.189 & 319.5 & 269$\times$\\
-3-regular & isomorphic & 40 & 0.664 & 1378.3 & 2076$\times$\\
-3-regular & not isomorphic & 40 & 6.284 & 6267.8 & 998$\times$\\
-3-regular & not isomorphic & 60 & 6.059 & 1196.4 & 197$\times$\\
-$G(n,0.2)$ & not isomorphic & 60 & 0.022 & 0.8 & 34$\times$\\
-cycle vs 2 cycles & not isomorphic & 60 & 0.766 & 1187.6 & 1551$\times$\\
+Petersen & isomorphic & 10 & 0.020 & 0.984 & 49$\times$\\
+cycle & isomorphic & 20 & 0.035 & 0.939 & 27$\times$\\
+cycle & isomorphic & 2000 & 41\,819.7 & 41\,862.2 & 1.00$\times$\\
+hypercube & isomorphic & 1024 & 1\,135.5 & 1\,089.8 & 0.96$\times$\\
+grid & isomorphic & 2025 & 1\,038.0 & 929.2 & 0.90$\times$\\
+3-regular & isomorphic & 800 & 2\,425.2 & 2\,382.4 & 0.98$\times$\\
+3-regular & not isomorphic & 800 & 39\,845.3 & 39\,879.5 & 1.00$\times$\\
+$G(n,0.05)$ & not isomorphic & 1000 & 0.883 & 200.6 & 227$\times$\\
+cycle vs 2 cycles & not isomorphic & 1000 & 10\,426.0 & 10\,580.8 & 1.01$\times$\\
+tree & isomorphic & 2000 & 724.3 & 649.5 & 0.90$\times$\\
 \bottomrule
 \end{tabular}
-\caption{Median of 5 runs per solver (Apple M4, release build).}\label{tab:res}
+\caption{Median of 5 runs per solver (AMD Ryzen AI 9 HX 370 with Radeon 890M, release build).}\label{tab:res}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.74\linewidth]{time_vs_size.png}
 \caption{Median time per pair against the number of vertices (log--log).}\label{fig:time}
 \end{figure}
 
-\textbf{Observations.}
-(1)~Pairs rejected by 1-WL (random graphs with different structure) cost the CPU $\approx$0.01~ms, and the GPU $\approx$0.8~ms: this is the cost of one GPU round trip, the floor of the GPU pipeline.
-(2)~Pairs that need the search are the expensive ones: the 3-regular non-isomorphic pair ($n{=}40$) is the slowest pair on the GPU (6.3~s) and one of the slowest on the CPU (6.3~ms), as 1-WL cannot prune and the search must exhaust the tree.
-(3)~The gap \emph{shrinks with size} (Figure~\ref{fig:ratio}): for cycles from 2289$\times$ ($n{=}20$) to 44$\times$ ($n{=}200$), for hypercubes and grids similarly. Between $n{=}20$ and $200$ the CPU time of the cycle grows 570-fold but the GPU time only 11-fold, so the GPU cost per search step is large and nearly constant while the CPU step cost grows with $n$. No cross-over was reached in the tested range.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.74\linewidth]{gpu_over_cpu.png}
+\caption{GPU/CPU time ratio per pair, sorted (log scale; 1 = equal, below 1 = GPU faster).}\label{fig:gpu_cpu}
+\end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.74\linewidth]{ratio_vs_size.png}
 \caption{GPU/CPU ratio for isomorphic pairs, by family and size.}\label{fig:ratio}
 \end{figure}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.74\linewidth]{speedup_vs_size.png}
+\caption{GPU speedup over CPU (CPU time / GPU time) against graph size (log--log). Values above 1 mean the GPU is faster.}\label{fig:speedup}
+\end{figure}
+
+\textbf{Observations.}
+(1)~Pairs rejected by 1-WL cost the CPU $\approx$0.01~ms and the GPU $\approx$0.5--1~ms: this is the cost of one GPU round trip, the floor of the GPU pipeline. The extreme case is the sparse $G(n,0.05)$ non-isomorphic pair at $n{=}1000$ (0.88~ms CPU vs.\ 201~ms GPU, 227$\times$): the CPU rejects it almost immediately, while the GPU still runs its full pipeline.
+(2)~Pairs that need the search are the expensive ones: the 3-regular non-isomorphic pair ($n{=}800$) takes 39.8~s on both solvers, the cycle ($n{=}2000$) takes 41.8~s, and cycle-vs-two-cycles ($n{=}1000$) takes 10.4~s (CPU) and 10.6~s (GPU). Here 1-WL cannot prune and the search must exhaust the tree.
+(3)~The gap \emph{shrinks with size} (Figures~\ref{fig:ratio} and~\ref{fig:speedup}): for cycles from 26.8$\times$ ($n{=}20$) to 1.00$\times$ ($n{=}2000$); hypercubes, grids and trees reach parity, and the GPU is slightly faster on 7 of the 63 pairs (large grids and trees). At small sizes the GPU cost is dominated by per-step launch overhead; as $n$ grows, each step has enough parallel work to amortise it and the gap closes. There is no broad crossover: the geometric mean GPU/CPU ratio is still 3.2$\times$.
+
 \section{Discussion and conclusions}
-The GPU implementation is correct (it agrees with the CPU on all 28 pairs), but it does not speed up GI at these sizes. We did not profile the kernels; the data are consistent with a per-step synchronisation cost: each search node needs several kernel launches and counter read-backs, while the CPU does the same work in microseconds on a cache-resident bit matrix. Exact search is also inherently sequential in the way it is organised here, since the host decides the next step from each result.
+The GPU implementation is correct (it agrees with the CPU on all 63 pairs), but it does not broadly speed up GI at these sizes. On small graphs it is much slower due to per-step synchronisation: each search node needs several kernel launches and counter read-backs, while the CPU does the same work in microseconds on a cache-resident bit matrix. On large graphs the GPU reaches parity and is up to $\approx$1.1$\times$ faster on some structured families, but the geometric mean ratio is still 3.2$\times$ slower.
 
 What would be needed for a speed-up: (a) search branches in parallel (the fixed order makes sibling subtrees independent), either as a CPU thread pool or as batches of branches per GPU launch; (b) larger graphs where one refinement pass has enough work to hide launch latency; (c) fewer host--device round trips per step.
 
-\textbf{Limitations.} One machine (Apple M4, unified memory); small graphs only ($n\le200$); 5 runs per pair; mostly generated graphs; no kernel-level profiling; the GPU could not be tested on Merlin.
+\textbf{Limitations.} One machine (AMD Ryzen AI 9 HX 370 with Radeon 890M); graphs up to $n=2025$; 5 runs per pair; mostly generated graphs; no kernel-level profiling; the GPU could not be tested on Merlin.
 
 \section{Reproducibility and use of AI}
 \textbf{AI use.} The AI assistant Claude (Anthropic) helped with the a couple of rust code segments, scripts, the benchmark mode, the analysis script and a draft of this report. \textit{[Teammate: describe AI use for the CPU/GPU solvers.]} The authors ran all code and checked the results.
