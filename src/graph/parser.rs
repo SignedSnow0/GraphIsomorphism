@@ -5,7 +5,7 @@
 //!   * then exactly `m` lines: `u v` (0-based vertex numbers)
 //!   * blank lines and lines starting with `#` are ignored
 //!
-//! Author: <Hasan>  Login: <xhasan00>
+//! Author: <Hasan>  Login: <xhasanm00>
 
 use super::{Edge, Graph, Vertex, VertexCount};
 use std::{fmt, fs, path::Path};

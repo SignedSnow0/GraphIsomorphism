@@ -1,0 +1,125 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,amsmath,amssymb}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.05}
+
+\title{\vspace{-1.2cm}Parallelization of Graph Isomorphism:\\ Weisfeiler--Leman Refinement and Ullman's Search on CPU and GPU}
+\author{Md Mehedi Hasan (xhasanm00) \and \textit{[Claudio Marchini] ([xmarchc00])}\\[2pt]
+{\small GAL -- Graph Algorithms, FIT VUT Brno \quad Lecturer: Zbyn\v{e}k K\v{r}ivka}}
+\date{\vspace{-0.6cm}}
+
+\begin{document}
+\maketitle
+
+\section{Problem and goal}
+Two graphs $G,H$ are \emph{isomorphic} if a bijection $f:V(G)\to V(H)$ preserves adjacency.
+Graph isomorphism (GI) lies in NP, but is not known to be in P or NP-complete; Babai's result gives a quasi-polynomial algorithm.
+In practice GI is solved by cheap necessary conditions followed by an exact search.
+Our goal is to implement such a pipeline in Rust and to study whether a GPU (through CubeCL) can speed it up, i.e.\ \emph{where} the pipeline parallelizes and where it does not.
+
+\section{Algorithms}
+\textbf{Pipeline.} Algorithm~\ref{alg:pipeline} applies increasingly expensive tests; each rejection is a proof of non-isomorphism, only the last step decides.
+
+\begin{algorithm}[h]
+\caption{\textsc{Isomorphic}$(G,H)$}\label{alg:pipeline}
+\begin{algorithmic}[1]
+\If{$|V_G|\ne|V_H|$ \textbf{or} $|E_G|\ne|E_H|$} \Return \textbf{no} \EndIf
+\If{sorted (in-degree, out-degree) multisets differ} \Return \textbf{no} \EndIf
+\State $(c_G,c_H)\gets$ \textsc{1-WL}$(G,H)$; \textbf{if} colour histograms differ \textbf{then} \Return \textbf{no}
+\State $M[i][j]\gets [\,c_G(i)=c_H(j)\,]$ \Comment{candidate bit matrix}
+\State \Return \textsc{Ullman}$(G,H,M)$
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{1-WL colour refinement.} Initial colour of $v$ is its (in-, out-)degree. In each round, the new colour of $v$ is a hash of its own colour and an order-independent mix (sum and xor of a 32-bit mixer) of the colours of its in- and out-neighbours. Refinement stops when the colouring is stable; different colour histograms prove non-isomorphism. A hash collision can only merge classes (weaker filter, never a wrong rejection). 1-WL is a necessary condition only: it fails on regular graphs, e.g.\ a 6-cycle and two triangles get one colour class each.
+
+\textbf{Ullman's algorithm.} The $n\times n$ bit matrix $M$ says which vertex $j$ of $H$ may still be the image of vertex $i$ of $G$.
+\emph{Refinement} removes $M[i][j]$ when some in- or out-neighbour of $i$ has no candidate among the corresponding neighbours of $j$, until a fixed point; an empty row or column prunes the branch.
+The search uses a fixed vertex order (fewest candidates first, then highest degree), so the branches of one level are independent.
+Assigning $i\to j$ keeps only $j$ in row $i$, clears column $j$ elsewhere and refines again. An \emph{undo trail} (a log of changed matrix words) restores $M$ on backtracking without copying it. A complete mapping is verified explicitly.
+
+\begin{algorithm}[h]
+\caption{\textsc{Search}$(d)$ with matrix $M$, trail $T$, order $\pi$}
+\begin{algorithmic}[1]
+\If{$d=n$} \Return \textsc{Verify}(mapping) \EndIf
+\State $i\gets\pi[d]$; $cp\gets|T|$
+\ForAll{$j$ with $M[i][j]=1$}
+  \State \textsc{Assign}$(i,j)$; \textbf{if} \textsc{Refine}$()$ \textbf{and} \textsc{Search}$(d+1)$ \textbf{then} \Return \textbf{true}
+  \State \textsc{Rollback}$(cp)$
+\EndFor
+\State \Return \textbf{false}
+\end{algorithmic}
+\end{algorithm}
+
+\section{CPU and GPU implementation}
+The Rust code has a CSR graph (with transpose for in-neighbours), a parser for a plain text format, and the solvers above in two versions with the same hashing and ordering, so that they are directly comparable.
+
+The GPU version (CubeCL, wgpu backend, workgroups of 256 threads) runs these steps as kernels: 1-WL initialisation and rounds (one work item per vertex), candidate-matrix construction, one Ullman refinement pass (one work item per matrix word), assign, rollback of the undo trail, row-candidate extraction, validity check and final verification.
+CubeCL has no dynamic parallelism, so the \emph{depth-first search itself stays on the host}: the host keeps the order, the mapping and the stack, launches the kernels for each step and reads back small counters (trail length, overflow flag, validity flag) to decide how to continue.
+Parallelism is therefore \emph{inside} a step (rows/words of $M$), not \emph{across} branches. Branch-level parallelism is possible in principle because the order is fixed, but is not implemented.
+
+\section{Experiment design}
+\textbf{Graphs.} We generate 28 pairs (56 graphs) with \texttt{scripts/make\_graphs.py}: cycles ($n=20,50,100,200$), hypercubes ($n=16,32,64$), grids ($5{\times}5$, $8{\times}8$, $12{\times}12$), random 3-regular graphs and $G(n,0.2)$ ($n=20,40,60$), the Petersen graph, $K_{12}$, a random tree, and a cycle against two half-size cycles ($n=12,30,60$). Isomorphic pairs are random relabellings of one graph. Non-isomorphic pairs for the random families come from degree-preserving edge swaps (checked non-isomorphic with an independent VF2 implementation), so cheap degree filters cannot reject them; regular graphs and the cycle pairs defeat 1-WL. Expected answers are stored in \texttt{pairs.csv}.
+
+\textbf{Measurement.} \texttt{cargo run -{}-release -{}- bench generated 5} times both solvers on every pair: one discarded warm-up call (GPU device and kernel set-up), then 5 timed runs per solver (280 rows); we report the median. The timer wraps only the solver call (it includes GPU buffer upload, kernel launches and read-backs, not file parsing). Every run is compared with the expected answer ($0$ of $280$ wrong). \texttt{scripts/analyze.py} produces the tables and figures.
+
+\textbf{Machine.} MacBook Air with Apple M4 (arm64), macOS, Rust release build, GPU through wgpu/Metal. \textit{[add RAM and macOS version]}. Merlin has no GPU, so all GPU numbers come from this laptop.
+
+\section{Results}
+All 28 pairs are decided correctly by both solvers. On every pair the GPU solver is \emph{slower}: the GPU/CPU time ratio ranges from 34$\times$ to 4\,424$\times$ (geometric mean 744$\times$); medians range from 0.005--14.2~ms (CPU) to 0.76--6\,268~ms (GPU). Table~\ref{tab:res} shows ten representative pairs, the rest is in \texttt{results/summary.md}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+pair & expected & $n$ & CPU [ms] & GPU [ms] & GPU/CPU\\
+\midrule
+petersen & isomorphic & 10 & 0.010 & 25.0 & 2404$\times$\\
+cycle & isomorphic & 20 & 0.025 & 58.1 & 2289$\times$\\
+cycle & isomorphic & 200 & 14.175 & 620.4 & 44$\times$\\
+hypercube & isomorphic & 64 & 0.342 & 165.2 & 483$\times$\\
+grid & isomorphic & 144 & 1.189 & 319.5 & 269$\times$\\
+3-regular & isomorphic & 40 & 0.664 & 1378.3 & 2076$\times$\\
+3-regular & not isomorphic & 40 & 6.284 & 6267.8 & 998$\times$\\
+3-regular & not isomorphic & 60 & 6.059 & 1196.4 & 197$\times$\\
+$G(n,0.2)$ & not isomorphic & 60 & 0.022 & 0.8 & 34$\times$\\
+cycle vs 2 cycles & not isomorphic & 60 & 0.766 & 1187.6 & 1551$\times$\\
+\bottomrule
+\end{tabular}
+\caption{Median of 5 runs per solver (Apple M4, release build).}\label{tab:res}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.74\linewidth]{time_vs_size.png}
+\caption{Median time per pair against the number of vertices (log--log).}\label{fig:time}
+\end{figure}
+
+\textbf{Observations.}
+(1)~Pairs rejected by 1-WL (random graphs with different structure) cost the CPU $\approx$0.01~ms, and the GPU $\approx$0.8~ms: this is the cost of one GPU round trip, the floor of the GPU pipeline.
+(2)~Pairs that need the search are the expensive ones: the 3-regular non-isomorphic pair ($n{=}40$) is the slowest pair on the GPU (6.3~s) and one of the slowest on the CPU (6.3~ms), as 1-WL cannot prune and the search must exhaust the tree.
+(3)~The gap \emph{shrinks with size} (Figure~\ref{fig:ratio}): for cycles from 2289$\times$ ($n{=}20$) to 44$\times$ ($n{=}200$), for hypercubes and grids similarly. Between $n{=}20$ and $200$ the CPU time of the cycle grows 570-fold but the GPU time only 11-fold, so the GPU cost per search step is large and nearly constant while the CPU step cost grows with $n$. No cross-over was reached in the tested range.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.74\linewidth]{ratio_vs_size.png}
+\caption{GPU/CPU ratio for isomorphic pairs, by family and size.}\label{fig:ratio}
+\end{figure}
+
+\section{Discussion and conclusions}
+The GPU implementation is correct (it agrees with the CPU on all 28 pairs), but it does not speed up GI at these sizes. We did not profile the kernels; the data are consistent with a per-step synchronisation cost: each search node needs several kernel launches and counter read-backs, while the CPU does the same work in microseconds on a cache-resident bit matrix. Exact search is also inherently sequential in the way it is organised here, since the host decides the next step from each result.
+
+What would be needed for a speed-up: (a) search branches in parallel (the fixed order makes sibling subtrees independent), either as a CPU thread pool or as batches of branches per GPU launch; (b) larger graphs where one refinement pass has enough work to hide launch latency; (c) fewer host--device round trips per step.
+
+\textbf{Limitations.} One machine (Apple M4, unified memory); small graphs only ($n\le200$); 5 runs per pair; mostly generated graphs; no kernel-level profiling; the GPU could not be tested on Merlin.
+
+\section{Reproducibility and use of AI}
+\textbf{AI use.} The AI assistant Claude (Anthropic) helped with the a couple of rust code segments, scripts, the benchmark mode, the analysis script and a draft of this report. \textit{[Teammate: describe AI use for the CPU/GPU solvers.]} The authors ran all code and checked the results.
+
+\end{document}
